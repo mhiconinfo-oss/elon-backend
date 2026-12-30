@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRØK8.0 Investor Walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121415;--paper:#EDEFEE;--mut:#565D60;--rule:#C3C8C8;--red:#C91824;--soft:#DDE0DF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 'Hanken Grotesk',sans-serif}
+h1,h2,h3,p,ul,ol,dl{margin:0;text-wrap:pretty}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+header{background:var(--ink);color:var(--paper);padding:40px 0 56px}
+.logo{display:flex;align-items:center;gap:10px;font:800 21px 'Archivo',sans-serif;font-stretch:112%;letter-spacing:-.02em}.logo svg{height:23px}.logo b{color:#F23A45}
+h1{font-size:clamp(38px,5.6vw,68px);font-weight:500;letter-spacing:-.04em;line-height:1.02;margin-top:52px}
+header p{color:#A3A9AB;margin-top:16px;max-width:66ch}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:26px}nav a{color:var(--paper);padding:8px 0}
+a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#8b9396}
+section{padding:52px 0;border-bottom:1px solid var(--rule)}
+h2{font-size:clamp(26px,3.4vw,40px);font-weight:500;letter-spacing:-.03em;line-height:1.1;margin-bottom:14px}
+h3{font-size:20px;font-weight:600;line-height:1.3;margin:30px 0 8px}
+p{max-width:74ch}p+p{margin-top:12px}.lead{font-size:21px;line-height:1.45}
+.mut{color:var(--mut)}
+ul,ol{padding-left:22px;max-width:76ch}li{margin:6px 0}li::marker{color:var(--mut)}
+code{font:500 14.5px ui-monospace,'SF Mono',Menlo,monospace;background:var(--soft);padding:2px 7px;border-radius:3px;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--mut);letter-spacing:.02em}
+th,td{padding:12px 20px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child{white-space:nowrap}
+.beat{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 14px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.beat:last-child{border-bottom:0}
+.beat .n{font:600 15px 'Archivo',sans-serif;color:var(--red);padding-top:3px}
+.beat h3{margin:0 0 2px;font-size:19px}
+.beat .meta{font-size:13.5px;color:var(--mut);letter-spacing:.02em;margin-bottom:8px}
+.beat .meta b{color:var(--ink);font-weight:600}
+.beat .say{margin-top:8px}
+.beat .say p{margin:0}
+.saylabel{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:10px 0 2px}
+blockquote{margin:0;padding:10px 14px;background:var(--soft);border-radius:4px;font-size:17px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:18px}
+.card{border:1px solid var(--rule);border-radius:5px;padding:18px 20px;background:#F4F5F4}
+.card h3{margin:0 0 8px;font-size:18px}
+.card ul{margin:0}
+.rule{border-left:3px solid var(--red);padding-left:16px;margin-top:18px}
+.rule p{max-width:74ch}
+.check li{margin:8px 0}
+.qa dt{font-weight:600;margin-top:18px}
+.qa dt:first-child{margin-top:0}
+.qa dd{margin:4px 0 0;max-width:74ch;color:#2c3133}
+.qa dd::before{content:"A — ";color:var(--mut)}
+.dont{color:var(--red);font-weight:600}
+.time{font-variant-numeric:tabular-nums}
+footer{padding:34px 0 48px;color:var(--mut);font-size:15px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}td,th{padding-right:12px}}
+@media print{body{font-size:11.5pt}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}section{padding:26px 0}tr,.beat,.card{break-inside:avoid}h2,h3{break-after:avoid}nav{display:none}@page{margin:14mm}code{background:none;border:1px solid #bbb}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo"><svg viewBox="0 0 46 32" aria-hidden="true"><path fill="#E0212D" d="M14 0H46L39 8H17.500L10.500 16l7 8h12.500l3-4H20l5-7h19L34 32H14L0 16z"/></svg><span>GRØK<b>8.0</b></span></div>
+  <h1>Investor walkthrough</h1>
+  <p>December 2026. A 12-minute demo script for the working prototype: which screens to open, in what order, what to say about what is real and what is simulated, and the questions to expect. The name GRØK8.0 is a working name that has not been cleared.</p>
+  <nav aria-label="Sections"><a href="#pitch">The pitch</a><a href="#setup">Before you start</a><a href="#run">Run sheet</a><a href="#real">Real vs simulated</a><a href="#qa">Questions</a><a href="#guard">Guardrails</a><a href="#prep">Prep list</a></nav>
+</div></header>
+<main class="wrap">
+
+<section id="pitch"><h2>The pitch, in two sentences</h2>
+<p class="lead">“A crypto brokerage interface for people who want one account: chart, order, wallet, receipt and monthly statement. The front end is built and working — prices are real, orders and balances are simulated.”</p>
+<p>Then say the honest line before anyone has to ask: <b>no live accounts, no custody, no licences yet.</b> The plan is a licensed partner route — a partner supplies trading, custody and most of the compliance, and GRØK8.0 builds the interface and the customer relationship on top.</p>
+<p class="mut">Why this order: the fastest way to lose an investor is to let them discover the simulation themselves. Say it in the first 30 seconds and the rest of the demo becomes evidence instead of a trap.</p>
+</section>
+
+<section id="setup"><h2>Before you start</h2>
+<ul class="check">
+<li>Open <code>GROK8 Prototype.html</code> in a browser and widen the window — the terminal is designed for desktop.</li>
+<li>Top strip: set <b>Prices</b> to <b>Real</b>. It reads “Powered by Grok8.0” and the price feed button shows “Updated hh:mm”. Switch by all means — the same page works in <b>Simulated</b> mode.</li>
+<li>Top strip: click the globe <code>EN · USD</code> and pick your region. USD / United States is fine.</li>
+<li>If the Tweaks panel is on, set <b>Visual style: Vault</b> and <b>Terminal layout: Chart</b> (the default values). Avoid changing the layout mid-demo unless you show it deliberately.</li>
+<li>Have the prototype cleared of old data if it is a shared laptop: <b>Wallet → Reset demo account</b>, and <b>Mail → Clear all</b>.</li>
+<li>Do not share your screen before the page has loaded fully — the first load pulls React, Babel and the fonts from the network.</li>
+</ul>
+</section>
+
+<section id="run"><h2>The run sheet — 12 minutes</h2>
+<p class="mut">Ten beats. Open each route in the same tab; the back button works. Skip the Admin beat if time is short.</p>
+
+<div class="beat"><div class="n">01</div><div>
+  <h3>Homepage <span class="mut" style="font-weight:400">· <code>#/</code></span></h3>
+  <div class="meta time"><b>60 sec</b> — hero headline, live BTC panel, market snapshot band</div>
+  <p class="say">Let the page sit for a second. Point at the top strip — <b>“Simulated prices and orders. No real funds are accepted or moved.”</b> The disclaimer is the first thing on the page, by design.</p>
+  <div class="saylabel">Say</div>
+  <blockquote>“One account: follow the market, place an order, and see exactly what you own. What you're looking at is a working front end. Prices are real when that switch is set to Real. Orders, balances and customers are simulated.”</blockquote>
+</div></div>
+
+<div class="beat"><div class="n">02</div><div>
+  <h3>Markets <span class="mut" style="font-weight:400">· <code>#/markets</code></span></h3>
+  <div class="meta time"><b>60 sec</b> — 16 assets, 24h heatmap, gainers and losers, the price-source switch</div>
+  <p class="say">In the top strip, flip <b>Prices</b> from Real to Simulated and back. The band at the top of the page changes with it and the chart timestamps move.</p>
+  <div class="saylabel">Say</div>
+  <blockquote>“Sixteen assets, real prices from CoinGecko, refreshed each minute and labelled on screen. This is the free public feed called straight from the browser — for production that becomes a paid plan called from our server so the key stays private.”</blockquote>
+</div></div>
+
+<div class="beat"><div class="n">03</div><div>
+  <h3>Asset detail <span class="mut" style="font-weight:400">· <code>#/asset/BTC</code></span></h3>
+  <div class="meta time"><b>45 sec</b> — price chart with a moving average and timeframes, key figures, about, a trade ticket and your position</div>
+  <p class="say">Change the timeframe. Hover the chart. Don't linger — this beat exists to show the chart is real price history, not a mock-up. Notice the trade ticket on the right is the same one as the terminal's.</p>
+  <div class="saylabel">Say</div>
+  <blockquote>“Charts and prices come from the same engine as the terminal. In Real mode the candles are real price history; the order book over there is sample data. This page carries its own ticket so you can trade without leaving the asset.”</blockquote>
+</div></div>
+
+<div class="beat"><div class="n">04</div><div>
+  <h3>The terminal <span class="mut" style="font-weight:400">· <code>#/trade/BTC</code></span></h3>
+  <div class="meta time"><b>3 min</b> — the core beat. Ticket, chart, order book, open orders / order history tabs</div>
+  <p class="say">Place one <b>Market buy</b>: type a round amount, press <b>Review simulated order</b>. The review dialog is the point — read the price, the quantity and the 0.10% demo fee aloud from it. Confirm. The order fills and appears under <b>Order history</b>. Then show the <b>Limit</b>, <b>Stop</b> and <b>Trailing</b> tabs for one second each so they know the ticket is not a single button.</p>
+  <div class="saylabel">Say</div>
+  <blockquote>“Every order is reviewed with price, quantity and fee before it is sent — the fee is shown in the review, not buried after the fact. This one filled inside the browser, which is what the demo does. In production the same ticket goes to an order service that sends it once to the partner and records every state.”</blockquote>
+  <div class="saylabel">If asked about order types</div>
+  <blockquote>“Market, limit and stop-limit are what the partner we've spoken to about lists. Trailing stops and linked exits would have to run on our own servers — that's a decision for after the partner calls, not before.”</blockquote>
+</div></div>
+
+<div class="beat"><div class="n">05</div><div>
+  <h3>Portfolio <span class="mut" style="font-weight:400">· <code>#/portfolio</code></span></h3>
+  <div class="meta time"><b>60 sec</b> — total value, allocation, holdings table with cost and unrealised profit, activity</div>
+  <p class="say">Point at the allocation bar and the cost column. The numbers moved because of the order just placed.</p>
+  <div class="saylabel">Say</div>
+  <blockquote>“Cash, assets, cost and profit are shown together and update with the market. In production those figures come from a double-entry ledger matched to the partner every day.”</blockquote>
+</div></div>
+
+<div class="beat"><div class="n">06</div><div>
+  <h3>Wallet and deposit <span class="mut" style="font-weight:400">· <code>#/wallet</code> → <code>#/deposit/BTC</code></span></h3>
+  <div class="meta time"><b>90 sec</b> — demo cash, then five real mainnet deposit addresses with QR codes</div>
+  <p class="say">This is the beat that confuses people if it is not framed. Say clearly: on the wallet screen <b>the cash is demo cash</b>, but <b>the deposit addresses are real mainnet addresses</b>. Switch tabs across BTC, TRX, PYUSD, BNB and SOL — each has its own network label and minimum. If you want, open the QR; don't invite anyone to send funds.</p>
+  <div class="saylabel">Say</div>
+  <blockquote>“The deposit addresses are real, and GRØK8.0 holds nothing at them — we're not a custodian. If someone sent funds by mistake we could not recover them; that is the risk disclosure, and it's in writing on the site. In production, addresses are issued per customer and monitored on-chain. Today the only thing a deposit gives you is a receipt.”</blockquote>
+</div></div>
+
+<div class="beat"><div class="n">07</div><div>
+  <h3>Receipts and on-chain check <span class="mut" style="font-weight:400">· <code>#/receipts</code> → <code>#/receipt/new</code></span></h3>
+  <div class="meta time"><b>60 sec</b> — create a receipt, then press <b>Verify on-chain</b></div>
+  <p class="say">Make a receipt with any well-formed transaction hash (or the one you prepared). Open it, press <b>Verify on-chain</b>. The page calls a public block explorer directly from the browser and compares the payment to the receipt address <i>and</i> amount. A made-up hash comes back “not found”; a real payment to a different address comes back “does not match”. The stamp only flips to <b>Confirmed on-chain</b> when the explorer agrees on both.</p>
+  <div class="saylabel">Say</div>
+  <blockquote>“A receipt records what the payer entered — it is a personal record, not proof of settlement. The check is what makes it worth keeping: the site asks a block explorer whether this transaction actually paid this address at least this amount, and shows the block number only when it did. Download PDF or print it — it's a real PDF.”</blockquote>
+  <p class="mut">If the check returns a network error, say so plainly: the explorer is rate-limited; the result is never shown as verified unless it is.</p>
+</div></div>
+
+<div class="beat"><div class="n">08</div><div>
+  <h3>Sign-up, confirmation email, identity check <span class="mut" style="font-weight:400">· <code>#/register</code> → <code>#/inbox</code> → <code>#/account/verification</code></span></h3>
+  <div class="meta time"><b>45 sec</b> — create a demo account, show the email GRØK8.0 “sent”, glance at the five-step identity check</div>
+  <p class="say">Create the account with any address. Open <b>Mail</b> (the envelope icon, top right) — the confirmation email from GRØK8.0 is there, designed as a real email and downloadable as <code>.eml</code>. It is generated in the browser; no email service is connected and nothing is sent. Then open <b>Account → Verification</b> and step once into the identity flow.</p>
+  <div class="saylabel">Say</div>
+  <blockquote>“Account emails are generated in a demo inbox on the device — the wording and layout are the real product, the delivery is not. Identity check is a sample flow; production would use a specialist or the partner's checks.”</blockquote>
+</div></div>
+
+<div class="beat"><div class="n">09</div><div>
+  <h3>Statements <span class="mut" style="font-weight:400">· <code>#/account/statements</code></span></h3>
+  <div class="meta time"><b>45 sec</b> — monthly practice statement, CSV and PDF download, sample tax summary</div>
+  <p class="say">Press <b>Download PDF</b> once so they see it is a real document: masthead, monthly summary band, trades table, credits, a tax summary block labelled <b>Sample only</b>.</p>
+  <div class="saylabel">Say</div>
+  <blockquote>“Real statements would come from the ledger on our servers and be accepted by the trading partner. This is the shape of the document, from practice orders.”</blockquote>
+</div></div>
+
+<div class="beat"><div class="n">10</div><div>
+  <h3>Admin, then the limits <span class="mut" style="font-weight:400">· <code>#/admin</code> → <code>#/legal/risk</code></span></h3>
+  <div class="meta time"><b>90 sec</b> — role switch, verification queue, audit log; then Terms / Privacy / Risk</div>
+  <p class="say">In Admin, switch <b>View as role</b> from Viewer to Admin — the left-hand sections appear and disappear. Open <b>Verification</b>, approve a sample case with a written reason; it lands in the <b>Audit log</b>. Then close on the Risk disclosure page.</p>
+  <div class="saylabel">Say</div>
+  <blockquote>“Roles and the audit trail are the right shape, but in the demo they're enforced in the browser — in production permissions are enforced on the server, with two-person approval for sensitive actions. And this is the legal draft: plain language, not reviewed by a lawyer yet, and it says so on the page.”</blockquote>
+</div></div>
+</section>
+
+<section id="real"><h2>What is real and what is simulated</h2>
+<p>Say this almost word for word if asked. It is the whole difference between a demo and a claim.</p>
+<table>
+<thead><tr><th>Part</th><th>Status in the prototype</th><th>What would make it real</th></tr></thead>
+<tbody>
+<tr><td>Market prices</td><td><b>Real</b> when the top strip is set to Real — CoinGecko, every minute, credited on screen</td><td>Paid plan, called from our server, key kept private</td></tr>
+<tr><td>Price charts</td><td><b>Real history</b> in Real mode; simulated candles in Simulated mode</td><td>Same feed</td></tr>
+<tr><td>Deposit addresses &amp; QR</td><td><b>Real mainnet addresses</b> — five assets, each on its own network</td><td>Per-customer addresses and on-chain monitoring</td></tr>
+<tr><td>Receipt check</td><td><b>Real</b> — public block explorers, address and amount compared</td><td>Nothing to change</td></tr>
+<tr><td>Orders &amp; fills</td><td>Simulated in the browser; the ticket, review dialog and fee are the real design</td><td>Order service + partner</td></tr>
+<tr><td>Balances, portfolio, P&amp;L</td><td>Simulated, stored in this browser</td><td>Double-entry ledger on our servers</td></tr>
+<tr><td>Order book, trades tape</td><td>Sample data (marked “Sample” when prices are real)</td><td>Live quotes from the partner with written permission</td></tr>
+<tr><td>Accounts &amp; identity check</td><td>Demo forms; nothing typed is sent or saved except the outcome</td><td>Server sign-in, 2-Step verification, real KYC through a specialist</td></tr>
+<tr><td>Confirmation emails</td><td>Generated in a demo inbox on the device; nothing is sent</td><td>Email provider on our domain</td></tr>
+<tr><td>Statements &amp; tax summary</td><td>Built from practice orders; labelled “Sample only”</td><td>Posted from the ledger</td></tr>
+<tr><td>Admin roles &amp; audit log</td><td>Client-side only</td><td>Server-enforced permissions, two-person approval</td></tr>
+<tr><td>Custody of funds</td><td><b>None.</b> No real funds are accepted or moved.</td><td>A licensed custodian / partner holds the assets</td></tr>
+</tbody>
+</table>
+<p class="mut" style="margin-top:14px">Where the data lives: everything except the price and explorer requests stays in this browser's storage. There is no server and no account database.</p>
+</section>
+
+<section id="qa"><h2>Questions you will get — and the one-line answer</h2>
+<dl class="qa">
+  <dt>“Who holds customer funds?”</dt>
+  <dd>Nobody today — the demo takes none. The plan is the licensed-partner route: the partner holds the money and coins, we own the interface and the customer relationship. If a partner holds everything, whether we need our own registrations is the scoped question for counsel.</dd>
+
+  <dt>“Are you licensed?”</dt>
+  <dd>No. There is no single federal crypto brokerage licence; the business would register with FinCEN as a money services business within 180 days of being established and face state rules on top. That's why the partner route is recommended first.</dd>
+
+  <dt>“Why would anyone use this instead of Coinbase or Robinhood?”</dt>
+  <dd>One account for the whole loop — chart, fee shown before you commit, receipt with a real on-chain check, a monthly statement that looks like a document. Whether to price it as a subscription instead of a per-trade spread is a question for counsel as much as for customers.</dd>
+
+  <dt>“What is actually working today?”</dt>
+  <dd>Real live prices for 16 assets, real deposit addresses with QR codes, real on-chain verification of receipts, a working terminal and printable/PDF receipts and statements — and every one of those screens truthfully labelled demo where it is demo.</dd>
+
+  <dt>“Is the name cleared?”</dt>
+  <dd>No — it's a working name. There is a known conflict risk with GROK marks, and there's a lawyer-led search and rename planned before any filing, domain purchase or company formation. Nothing here carries the name into a commitment yet.</dd>
+
+  <dt>“What traction do you have?”</dt>
+  <dd>Be exact and do not round up: the prototype is done; the plan is 15–20 conversations with active traders on this prototype and on subscription pricing. Say how many are actually done.</dd>
+
+  <dt>“Who's on the team?”</dt>
+  <dd>Solo founder today. The biggest gap is US compliance experience — that's where an adviser or co-founder is being sought, and a named compliance lead is needed before any customer testing with money.</dd>
+
+  <dt>“What do you need the money for?”</dt>
+  <dd>The build order: server and sign-in with practice trading first, then the ledger and order service against a partner's test environment, then identity checks and monitoring, then a security test before a small, limited launch.</dd>
+
+  <dt>“Why now?”</dt>
+  <dd>Your next windows: Alliance lists 27 January (29 days from today) and Y Combinator lists 22 February 2027, 8pm Pacific (55 days). Confirm both before quoting them.</dd>
+
+  <dt>“What would make this fundable faster?”</dt>
+  <dd>From your own plan: a cleared name and formed company, written interest from one infrastructure partner, a scoped legal quote, and 15–20 trader conversations.</dd>
+</dl>
+</section>
+
+<section id="guard"><h2>What not to say</h2>
+<div class="rule">
+<p><span class="dont">Don't</span> call it an exchange, a broker, a custodian or a money transmitter. It is a demonstration of a brokerage interface.</p>
+<p><span class="dont">Don't</span> say “live”, “in beta”, “registered”, “we're compliant”, or “we hold”. Every one of those is a claim you cannot back yet.</p>
+<p><span class="dont">Don't</span> post the deck publicly or describe it as an offer to invest: under Rule 506(b) you cannot advertise an offering, and under 506(c) every buyer needs to be a verified accredited investor. Counsel chooses the route first.</p>
+<p><span class="dont">Don't</span> show deposit addresses without saying they are real and we're not a custodian in the same breath.</p>
+<p><span class="dont">Don't</span> quote the risk of “no licence yet” as a detail — say it in the first minute, before it sounds like a gotcha.</p>
+</div>
+</section>
+
+<section id="prep" style="border-bottom:0"><h2>48-hour prep list</h2>
+<ul class="check">
+<li>Names the investor will ask for, in this order: <b>Counsel</b> (scoped engagement), <b>two partners</b> (zerohash, Paxos, Alpaca), <b>compliance adviser</b>, <b>15–20 traders</b>. Have one name against each.</li>
+<li>One sentence on what you'd do in the first 60 days of a cheque — from the plan's build order, not improvised.</li>
+<li>Rehearse the “real vs simulated” paragraph once out loud. It is the answer that decides whether the rest is credible.</li>
+<li>Prepare one receipt hash you can verify live (a real Tron or Ethereum transaction to any address shows “does not match” cleanly, a made-up hash shows “not found”). Be ready to say what each result means.</li>
+<li>Check the two dates again — Alliance 27 Jan, YC 22 Feb 2027 — and don't quote them if you haven't.</li>
+<li>If the laptop is shared: <b>Wallet → Reset demo account</b>, <b>Mail → Clear all</b>, <b>Region → United States</b>.</li>
+<li>Open the Risk disclosure page in a spare tab, ready for the last question.</li>
+</ul>
+</section>
+
+</main>
+<footer><div class="wrap">Prepared 29 December 2026 alongside the GRØK8.0 prototype and launch plan. This is a demonstration script, not legal advice; the licence, tax and brand statements summarise the launch plan and should be confirmed with US counsel.</div></footer>
+</body>
+</html>

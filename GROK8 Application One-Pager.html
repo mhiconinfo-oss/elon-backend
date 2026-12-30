@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRØK8.0 · Application one-pager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121415;--paper:#EDEFEE;--mut:#565D60;--rule:#C3C8C8;--red:#C91824;--soft:#DDE0DF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.5 'Hanken Grotesk',sans-serif}
+h1,h2,h3,p,ul,ol,dl,table{margin:0;text-wrap:pretty}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(18px,3.4vw,40px)}
+header{padding:22px 0 14px;border-bottom:2px solid var(--ink)}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font:800 19px 'Archivo',sans-serif;font-stretch:112%;letter-spacing:-.02em}.logo svg{height:21px}.logo b{color:#E0212D}
+.meta{font-size:12.5px;color:var(--mut);letter-spacing:.02em;text-align:right}
+h1{font:500 clamp(26px,3.4vw,38px)/1.05 'Archivo',sans-serif;letter-spacing:-.035em;margin-top:14px}
+.lede{font-size:17px;line-height:1.42;margin-top:8px;max-width:86ch}
+a{color:inherit;text-decoration:underline;text-underline-offset:2px;text-decoration-color:#8b9396}
+section{padding:13px 0 0}
+h2{font:600 12px/1.2 'Hanken Grotesk',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;align-items:start}
+.grid3{display:grid;grid-template-columns:1.1fr .9fr;gap:0 34px;align-items:start}
+p{max-width:80ch}p+p{margin-top:5px}
+ul{padding-left:17px}li{margin:2px 0}
+.mut{color:var(--mut)}
+b{font-weight:600}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:600;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);padding:0 12px 3px 0;border-bottom:1px solid var(--ink)}
+td{padding:4px 12px 4px 0;border-bottom:1px solid var(--rule);vertical-align:top;font-size:14px;line-height:1.4}
+td:first-child{white-space:nowrap;font-weight:600;width:22%}
+.pill{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:1px 6px;border-radius:2px;background:var(--ink);color:var(--paper);vertical-align:1px}
+.pill.r{background:var(--red)}.pill.o{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
+.step{border-top:2px solid var(--ink);padding-top:5px}
+.step b{display:block;font-size:13px}.step span{display:block;font-size:12.5px;color:var(--mut);line-height:1.35;margin-top:1px}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:0 20px;margin-top:2px}
+.cell{border-top:1px solid var(--rule);padding-top:4px}
+.cell b{display:block;font-size:12.5px;color:var(--mut);font-weight:500}.cell span{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.cell i{font-style:normal;font-size:12px;color:var(--mut)}
+footer{margin-top:14px;padding:8px 0 16px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}
+footer b{color:var(--ink)}
+@media(max-width:820px){.grid,.grid3{grid-template-columns:1fr}.steps,.cells{grid-template-columns:1fr 1fr}}
+@media print{
+  @page{size:A4;margin:11mm 12mm}
+  body{font-size:8.6pt;line-height:1.36;background:#fff}
+  .wrap{max-width:none;padding:0}
+  header{padding:0 0 6pt}
+  h1{font-size:22pt;margin-top:7pt}
+  .lede{font-size:10.2pt;margin-top:4pt}
+  section{padding:7pt 0 0;break-inside:avoid}
+  h2{font-size:6.8pt;margin-bottom:3pt}
+  .logo{font-size:12pt}.logo svg{height:12pt}
+  .meta{font-size:7pt}
+  td{font-size:7.8pt;padding:2pt 8pt 2pt 0}
+  th{font-size:6.6pt;padding-bottom:1pt}
+  .pill{font-size:6.2pt;padding:0 3pt}
+  .step b{font-size:7.6pt}.step span{font-size:7pt}
+  .cell span{font-size:10.5pt}.cell b,.cell i{font-size:7pt}
+  footer{font-size:7pt;padding:5pt 0 0;margin-top:8pt}
+  a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="toprow">
+    <div class="logo"><svg viewBox="0 0 46 32" aria-hidden="true"><path fill="#E0212D" d="M14 0H46L39 8H17.500L10.500 16l7 8h12.500l3-4H20l5-7h19L34 32H14L0 16z"/></svg><span>GRØK<b>8.0</b></span></div>
+    <div class="meta">Application one-pager · 29 December 2026<br>Working name — not yet cleared · zackwillis080@gmail.com</div>
+  </div>
+  <h1>Your Crypto. Your Market.</h1>
+  <p class="lede">GRØK8.0 is a crypto brokerage interface where people can follow the market, place an order and see exactly what they own, in one account — with the fee shown before they commit, a receipt checked on-chain, and a monthly statement that looks like a document. <b>Working prototype live. No customers and no real funds. First market: the United States, opened only where approved through a licensed partner.</b></p>
+</header>
+
+<section>
+  <div class="cells">
+    <div class="cell"><b>Stage</b><span>Working prototype</span><i>16 assets · desktop and mobile</i></div>
+    <div class="cell"><b>Real prices</b><span>16 assets, 1-minute</span><i>CoinGecko, credited on screen</i></div>
+    <div class="cell"><b>Deposit addresses</b><span>5 chains, real</span><i>BTC · TRX · PYUSD · BNB · SOL</i></div>
+    <div class="cell"><b>Customers &amp; partners</b><span>None yet</span><i>pricing untested · no licences filed</i></div>
+  </div>
+</section>
+
+<section>
+  <div class="grid3">
+    <div>
+      <h2>What is built and works today</h2>
+      <ul>
+        <li><b>Terminal</b> — market, limit, stop and trailing orders with take-profit / stop-loss on buys; moving averages, Bollinger Bands, RSI, market depth and price alerts; three layouts (Pro, Chart, Ladder) and three visual styles.</li>
+        <li><b>Markets &amp; explorer</b> — 16 assets priced in 18 currencies; 24-hour heatmap, gainers and losers; asset pages with live charts.</li>
+        <li><b>Portfolio &amp; wallet</b> — allocation, average cost, unrealised profit and activity, from practice orders.</li>
+        <li><b>Deposits</b> — real mainnet addresses and QR codes for five chains, each on its own network with a minimum.</li>
+        <li><b>Receipts</b> — record a payment, then <b>verify it on-chain</b>: a public block explorer is asked whether the transaction paid the receipt address at least the amount. PDF, print, copy.</li>
+        <li><b>Statements</b> — monthly trades, credits and a sample tax summary; Download PDF and CSV.</li>
+        <li><b>Accounts &amp; admin</b> — five-step identity-check flow, security switches, 12 regions; admin roles (Viewer, Support, Compliance, Admin), written reasons and an audit log.</li>
+        <li><b>Mail &amp; legal</b> — GRØK8.0 confirmation emails for sign-up and deposits in a demo inbox; Terms, Privacy and Risk drafts.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Real or simulated — as shown on screen</h2>
+      <table>
+        <thead><tr><th>Part</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Prices &amp; charts</td><td><span class="pill">Real</span> CoinGecko, every minute</td></tr>
+          <tr><td>Deposit addresses &amp; QR</td><td><span class="pill">Real</span> mainnet, no custody</td></tr>
+          <tr><td>Receipt verification</td><td><span class="pill">Real</span> block explorers</td></tr>
+          <tr><td>Orders, fills, balances</td><td><span class="pill o">Practice</span> simulated in the browser</td></tr>
+          <tr><td>Order book &amp; tape</td><td><span class="pill o">Sample</span></td></tr>
+          <tr><td>Identity check · admin</td><td><span class="pill o">Demo</span> sample records</td></tr>
+          <tr><td>Emails</td><td><span class="pill o">Demo inbox</span> nothing sent</td></tr>
+        </tbody>
+      </table>
+      <h2 style="margin-top:11px">Business model</h2>
+      <p style="font-size:14px">Customers pay a <b>subscription</b> for better tools — Free: simple buy and sell, prices and watchlist, balances and history. Premium: full terminal and layouts, indicators, depth and alerts, deeper performance reports. Price to be set after customer testing. The 0.10% trading fee in the prototype is a placeholder.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="grid">
+    <div>
+      <h2>Route to launch</h2>
+      <div class="steps">
+        <div class="step"><b>Now · Prototype</b><span>Real prices, practice trading only.</span></div>
+        <div class="step"><b>1 · Name + legal plan</b><span>Cleared name, company, licence map, first states.</span></div>
+        <div class="step"><b>2 · Partners</b><span>Custody, liquidity, payments, identity checks.</span></div>
+        <div class="step"><b>3 · Build</b><span>Ledger, server-side controls, security test, then a limited launch.</span></div>
+      </div>
+      <p class="mut" style="font-size:12.5px;margin-top:6px">Route recommended: <b style="color:var(--ink)">licensed partner</b> holds funds and coins; GRØK8.0 owns the interface and the customer relationship. No single federal crypto brokerage licence exists today.</p>
+    </div>
+    <div>
+      <h2>Open points — said plainly</h2>
+      <ul>
+        <li><b>Name.</b> GRØK8.0 is a working name close to contested GROK marks. Lawyer-led search and rename planned (classes 9, 36, 42) before any filing, domain or company formation.</li>
+        <li><b>Licensing.</b> FinCEN MSB registration (within 180 days of being established), state rules on top; California's DFAL applies from 1 July 2026; a New York BitLicense needs a bond or account from about $500,000. The CLARITY Act stalled in the Senate in September 2026, so state rules apply.</li>
+        <li><b>Team.</b> Solo founder today. The biggest gap is US compliance experience — seeking an adviser or co-founder, and a named compliance lead before any customer testing with money.</li>
+        <li><b>Backend.</b> None yet. No customers, no partner contracts, no licence applications filed.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="grid">
+    <div>
+      <h2>What early support pays for</h2>
+      <p style="font-size:14px"><b>Compliance</b> — US crypto counsel (a scoped legal plan first), anti-money-laundering policies, a named compliance lead. <b>Licensing</b> — registration, state applications, bonds, or the licensed partner route. <b>Operations</b> — company setup, provider contracts, hosting, security testing, support. <b>This is not a formal fundraise. A budget will follow the legal plan.</b></p>
+    </div>
+    <div>
+      <h2>Next deadlines &amp; why now</h2>
+      <table>
+        <tbody>
+          <tr><td>Alliance</td><td>27 January 2027 — 29 days</td></tr>
+          <tr><td>Y Combinator</td><td>22 February 2027, 8pm Pacific — 55 days</td></tr>
+          <tr><td>a16z CSX</td><td>Dates not confirmed</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span><b>Zack Willis</b> · Founder · zackwillis080@gmail.com · Prototype live: GRØK8 Prototype.html</span>
+  <span>Sources: FinCEN, California DFPI, New York DFS, Congress.gov. Not legal advice.</span>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRØK8.0 Sponsor Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--type-hero:148px;--type-title:68px;--type-lead:46px;--type-sub:36px;--type-body:32px;--type-small:24px;--pad-x:100px;--pad-top:88px;--pad-bottom:72px;--gap-title:52px;--gap-item:28px;--ink:#121415;--paper:#EDEFEE;--red:#E0212D}
+body{margin:0;background:#000}
+section{background:var(--ink);color:var(--paper);font-family:'Hanken Grotesk',sans-serif;--mut:#A3A9AB;--rule:#34393B}
+section.lt{background:var(--paper);color:var(--ink);--mut:#565D60;--rule:#C3C8C8}
+.s{box-sizing:border-box;width:1920px;height:1080px;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);display:flex;flex-direction:column;position:relative;overflow:hidden}
+h1,h2,h3,p,dl,dd,dt{margin:0;text-wrap:pretty}
+h2{font-size:var(--type-title);font-weight:500;letter-spacing:-.03em;line-height:1.08;margin-bottom:var(--gap-title)}
+h3{font-size:var(--type-sub);font-weight:600;line-height:1.2;letter-spacing:-.01em}
+p,dd{font-size:var(--type-body);line-height:1.4}
+.mut{color:var(--mut)}.src{font-size:var(--type-small);color:var(--mut);line-height:1.4;margin-top:auto}
+.logo{display:flex;align-items:center;gap:20px;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:800;font-size:44px;letter-spacing:-.02em}
+.logo svg{height:48px}.logo b{color:#F23A45;font-weight:800}
+.shot{overflow:hidden;border:1px solid var(--rule)}.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0}
+.split{display:grid;grid-template-columns:480px 1fr;gap:64px;flex:1;min-height:0}
+.list{display:grid;gap:36px;align-content:start}.list p{margin-top:8px;color:var(--mut)}
+.rows{display:grid}.rows>div{display:grid;grid-template-columns:460px 1fr;gap:48px;padding:29px 0;border-top:1px solid var(--rule);align-items:baseline}
+.rows p{color:var(--mut)}.rows.five>div{padding:19px 0}
+.c3{display:grid;grid-template-columns:repeat(3,1fr);gap:64px}.c3>div{border-top:2px solid currentColor;padding-top:28px}.c3 p{margin-top:18px;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr)}.steps>div{border-top:2px solid var(--rule);padding:36px 32px 0 0;position:relative}
+.steps>div::before{content:'';position:absolute;left:0;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--ink);border:2px solid #7d8588;box-sizing:border-box}
+.steps>.now::before{background:var(--red);border-color:var(--red)}
+.steps p{margin-top:16px;color:var(--mut);font-size:28px}.steps span{display:block;font-size:var(--type-small);color:var(--mut);margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:var(--type-body)}th{font-weight:600;font-size:var(--type-sub);text-align:left}th,td{padding:22px 24px 22px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}td:first-child{color:var(--mut);width:420px}
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+<section data-label="Title"><div class="s">
+  <div class="logo"><svg viewBox="0 0 46 32" aria-hidden="true"><path fill="#E0212D" d="M14 0H46L39 8H17.500L10.500 16l7 8h12.500l3-4H20l5-7h19L34 32H14L0 16z"/></svg><div><span>GRØK</span><b>8.0</b></div></div>
+  <h1 style="font-size:var(--type-hero);font-weight:500;letter-spacing:-.045em;line-height:.98;margin-top:190px;width:900px"><span style="display:block">Your Crypto.</span><span style="display:block">Your Market.</span></h1>
+  <p style="font-size:var(--type-lead);line-height:1.3;width:760px;margin-top:44px" class="mut">Early support for a regulated US launch</p>
+  <p class="src">December 2026. Working prototype. Screens show simulated data.</p>
+  <div class="shot" style="position:absolute;left:1060px;top:170px;width:1100px;height:741px"><img src="deck/01-v9.png" alt="GRØK8.0 trading terminal prototype"></div>
+</div></section>
+
+<section class="lt" data-label="Overview"><div class="s">
+  <h2>What GRØK8.0 is</h2>
+  <p style="font-size:62px;line-height:1.2;letter-spacing:-.025em;font-weight:500;width:1560px">A crypto brokerage where people can follow the market, place an order and see exactly what they own, in one account.</p>
+  <div class="c3" style="margin-top:auto">
+    <div><h3>Stage</h3><p>Working prototype. No customers and no real funds.</p></div>
+    <div><h3>First market</h3><p>United States, opened only where approved.</p></div>
+    <div><h3>Business model</h3><p>Subscriptions and premium features.</p></div>
+  </div>
+</div></section>
+
+<section data-label="Trading terminal"><div class="s">
+  <h2>The trading terminal</h2>
+  <div class="split"><div class="list">
+    <div><h3>Real or simulated prices</h3><p>Real prices refresh each minute. Every order is practice only.</p></div>
+    <div><h3>Four order types</h3><p>Market, limit, stop and trailing stop, with take profit and stop loss on buys.</p></div>
+    <div><h3>Tools for timing</h3><p>Moving averages, Bollinger Bands, RSI, depth and price alerts.</p></div>
+  </div><div class="shot" style="width:1069px;height:720px"><img src="deck/01-v9.png" alt="Trading terminal with chart, indicators, order book and order ticket"></div></div>
+  <p class="src">Prototype screen in simulated mode. Prices and balances are not real.</p>
+</div></section>
+
+<section data-label="Portfolio and markets"><div class="s">
+  <h2>Portfolio and market views</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px">
+    <div><div class="shot" style="height:610px"><img src="deck/02-v9.png" alt="Portfolio screen with value, allocation and transactions"></div><h3 style="margin-top:26px">Value, cost and profit in one place</h3></div>
+    <div><div class="shot" style="height:610px"><img src="deck/03-v9.png" alt="Market dashboard with metrics and heatmap"></div><h3 style="margin-top:26px">A quick read of the whole market</h3></div>
+  </div>
+  <p class="src">Prototype screens. All prices and balances are simulated.</p>
+</div></section>
+
+<section data-label="Admin and controls"><div class="s">
+  <h2>Admin and compliance controls</h2>
+  <div class="split"><div class="list">
+    <div><h3>Access by role</h3><p>Support, compliance and admin staff see different sections.</p></div>
+    <div><h3>Reasons on record</h3><p>Approving or rejecting a customer requires a written reason.</p></div>
+    <div><h3>Audit log</h3><p>Each decision is listed with the role and time.</p></div>
+  </div><div class="shot" style="width:1069px;height:720px"><img src="deck/04-v9.png" alt="Admin dashboard with recent activity"></div></div>
+  <p class="src">Interface prototype with sample records. Production controls are still to be built.</p>
+</div></section>
+
+<section class="lt" data-label="Revenue model"><div class="s">
+  <h2>Revenue model</h2>
+  <p style="font-size:var(--type-lead);line-height:1.3;width:1500px;margin-bottom:48px">Customers pay a subscription for better tools. Trading fees are not the main source of income.</p>
+  <table><thead><tr><th></th><th>Free</th><th>Premium</th></tr></thead><tbody>
+    <tr><td>Trading</td><td>Simple buy and sell</td><td>Full terminal and layouts</td></tr>
+    <tr><td>Market tools</td><td>Prices and watchlist</td><td>Indicators, depth and alerts</td></tr>
+    <tr><td>Portfolio</td><td>Balances and history</td><td>Deeper performance reports</td></tr>
+    <tr><td>Price</td><td>No charge</td><td>To be set after customer testing</td></tr>
+  </tbody></table>
+  <p class="src">Proposed plan split. The 0.10% trading fee shown in the prototype is a placeholder.</p>
+</div></section>
+
+<section data-label="US regulation"><div class="s">
+  <h2>US regulatory requirements</h2>
+  <div class="rows five">
+    <div><h3>Federal registration</h3><p>A money services business must register with FinCEN within 180 days of being established.</p></div>
+    <div><h3>State licenses</h3><p>Rules differ by state. Counsel will map which licenses apply and which states come first.</p></div>
+    <div><h3>California</h3><p>Since July 1, 2026, a new crypto business needs a state license before it starts serving residents, unless exempt.</p></div>
+    <div><h3>New York</h3><p>Needs a BitLicense or trust charter. BitLicense holders generally need a bond or account of at least $500,000.</p></div>
+    <div><h3>Federal market bill</h3><p>The CLARITY Act stalled in the Senate in September 2026, on a 49 to 50 vote. State rules still apply.</p></div>
+  </div>
+  <p class="src">Sources: FinCEN, MSB registration; California DFPI; New York DFS; Congress.gov, H.R. 3633. Checked December 2026. This is not legal advice.</p>
+</div></section>
+
+<section data-label="Path to launch"><div class="s">
+  <h2>Path to a regulated launch</h2>
+  <p style="font-size:var(--type-lead);line-height:1.3;width:1500px" class="mut">No real money is accepted until the legal, partner and security steps are complete.</p>
+  <div class="steps" style="margin-top:150px">
+    <div class="now"><span>Now</span><h3>Prototype</h3><p>Real prices on screen, practice trading only.</p></div>
+    <div><span>Step 1</span><h3>Name and legal plan</h3><p>Cleared name, company setup, license map and first states.</p></div>
+    <div><span>Step 2</span><h3>Partners</h3><p>Custody, liquidity, payments and identity checks.</p></div>
+    <div><span>Step 3</span><h3>Production build</h3><p>Ledger, controls and independent security testing.</p></div>
+    <div><span>Step 4</span><h3>Limited launch</h3><p>Approved states only, then wider access.</p></div>
+  </div>
+  <p class="src">Dates will be set once counsel has confirmed the licensing route.</p>
+</div></section>
+
+<section class="lt" data-label="Use of support"><div class="s">
+  <h2>What early support pays for</h2>
+  <div class="c3" style="margin-top:36px">
+    <div><h3 style="font-size:52px">Compliance</h3><p>US crypto counsel, anti-money-laundering policies and a named compliance lead.</p></div>
+    <div><h3 style="font-size:52px">Licensing</h3><p>Registration, state applications, bonds and filing costs, or a licensed partner route.</p></div>
+    <div><h3 style="font-size:52px">Operations</h3><p>Company setup, provider contracts, hosting, security testing and customer support.</p></div>
+  </div>
+  <p style="font-size:var(--type-lead);line-height:1.3;margin-top:130px;width:1560px">The first piece of work is a scoped legal plan. It will show the real cost and order of everything after it.</p>
+  <p class="src">This is not a formal fundraise. A budget will follow the legal plan.</p>
+</div></section>
+
+<section data-label="Current position"><div class="s">
+  <h2>Current position and open points</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:100px">
+    <div class="list"><h3 style="font-size:var(--type-lead)">In place</h3>
+      <div style="border-top:1px solid var(--rule);padding-top:26px"><h3>Clickable product</h3><p>Trading, portfolio, wallet, sign-up and admin screens, on desktop and mobile.</p></div>
+      <div style="border-top:1px solid var(--rule);padding-top:26px"><h3>Real market prices</h3><p>16 assets through a free evaluation service. Launch needs a paid data plan.</p></div>
+      <div style="border-top:1px solid var(--rule);padding-top:26px"><h3>Launch plan</h3><p>Technology, licensing, brand and partner research in one document.</p></div></div>
+    <div class="list"><h3 style="font-size:var(--type-lead)">Still open</h3>
+      <div style="border-top:1px solid var(--rule);padding-top:26px"><h3>Customers, partners and backend</h3><p>None yet. Demand and pricing are untested.</p></div>
+      <div style="border-top:1px solid var(--rule);padding-top:26px"><h3>Licenses</h3><p>No applications have been filed.</p></div>
+      <div style="border-top:1px solid var(--rule);padding-top:26px"><h3>Brand name</h3><p>GRØK8.0 is a working name, close to contested GROK marks. Legal clearance is needed.</p></div></div>
+  </div>
+</div></section>
+
+<section class="lt" data-label="Founder and next step"><div class="s">
+  <h2>Founder and next step</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:100px;flex:1">
+    <div><p style="font-size:62px;font-weight:500;letter-spacing:-.025em;line-height:1.15">Zack Willis</p><p style="margin-top:12px" class="mut">Solo founder</p><p style="margin-top:44px;font-size:var(--type-sub)">Hands-on trading and crypto market experience. Designs and builds the full GRØK8.0 product, from the first concept to the working prototype.</p></div>
+    <div><p style="font-size:62px;font-weight:500;letter-spacing:-.025em;line-height:1.15">A 30-minute product walkthrough</p><p style="margin-top:44px;font-size:var(--type-sub)">See the prototype live, then discuss where you could help: funding the legal plan, introductions to US counsel, or a licensed partner.</p><p style="margin-top:44px;font-size:var(--type-sub);font-weight:600">zackwillis080<span>&#64;</span>gmail.com</p></div>
+  </div>
+  <div class="logo" style="margin-top:auto"><svg viewBox="0 0 46 32" aria-hidden="true"><path fill="#E0212D" d="M14 0H46L39 8H17.500L10.500 16l7 8h12.500l3-4H20l5-7h19L34 32H14L0 16z"/></svg><div><span>GRØK</span><b style="color:#E0212D">8.0</b></div></div>
+</div></section>
+
+</deck-stage>
+<script src="deck_stage.js"></script>
+</body>
+</html>

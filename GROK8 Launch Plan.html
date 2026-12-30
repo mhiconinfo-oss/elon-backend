@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRØK8.0 Launch Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121415;--paper:#EDEFEE;--mut:#565D60;--rule:#C3C8C8;--red:#C91824}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 'Hanken Grotesk',sans-serif}
+h1,h2,h3,p,ul,ol{margin:0;text-wrap:pretty}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+header{background:var(--ink);color:var(--paper);padding:40px 0 64px}
+.logo{display:flex;align-items:center;gap:10px;font:800 21px 'Archivo',sans-serif;font-stretch:112%;letter-spacing:-.02em}.logo svg{height:23px}.logo b{color:#F23A45}
+h1{font-size:clamp(40px,6vw,72px);font-weight:500;letter-spacing:-.04em;line-height:1.02;margin-top:64px}
+header p{color:#A3A9AB;margin-top:18px;max-width:62ch}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:32px}nav a{color:var(--paper);padding:8px 0}
+a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#8b9396}
+section{padding:60px 0;border-bottom:1px solid var(--rule)}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:500;letter-spacing:-.03em;line-height:1.1;margin-bottom:18px}
+h3{font-size:20px;font-weight:600;line-height:1.3;margin:36px 0 10px}
+p{max-width:72ch}p+p{margin-top:12px}.lead{font-size:21px;line-height:1.45}
+.mut{color:var(--mut)}
+ul,ol{padding-left:22px;max-width:74ch}li{margin:7px 0}li::marker{color:var(--mut)}
+table{width:100%;border-collapse:collapse;margin-top:16px}
+th{text-align:left;font-weight:600;font-size:15px;color:var(--mut)}
+th,td{padding:13px 24px 13px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child{font-weight:600;width:24%}
+.sources{font-size:15px;columns:2;column-gap:48px}.sources li{break-inside:avoid}
+@media(max-width:700px){
+  section{padding:44px 0}.sources{columns:1}
+  thead{display:none}tr{display:block;border-bottom:1px solid var(--rule);padding:14px 0}td{display:block;border:0;padding:2px 0}td:first-child{width:auto}
+}
+@media print{body{font-size:11.5pt}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}section{padding:28px 0}tr,h3{break-inside:avoid}h2,h3{break-after:avoid}nav{display:none}@page{margin:14mm}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo"><svg viewBox="0 0 46 32" aria-hidden="true"><path fill="#E0212D" d="M14 0H46L39 8H17.500L10.500 16l7 8h12.500l3-4H20l5-7h19L34 32H14L0 16z"/></svg><span>GRØK<b>8.0</b></span></div>
+  <h1>Launch plan</h1>
+  <p>December 2026. This is research to prepare you for conversations with a lawyer and with partners. It is not legal advice.</p>
+  <nav aria-label="Sections"><a href="#first">Do first</a><a href="#tech">Technology</a><a href="#law">Licensing</a><a href="#brand">Brand</a><a href="#partners">Partners</a><a href="#funding">Funding</a><a href="#sources">Sources</a></nav>
+</div></header>
+<main class="wrap">
+
+<section id="first"><h2>What to do first</h2>
+<p class="lead">Change or clear the name, choose a licensed partner route, then build the backend. Each step affects the cost of the next one.</p>
+<ol style="margin-top:20px">
+  <li><b>Name.</b> Plan on a new name unless a trademark lawyer clears GRØK8.0. Company papers, license applications and partner contracts will all carry it.</li>
+  <li><b>Legal plan.</b> Hire US crypto counsel for one scoped piece of work: which licenses you need if a licensed partner holds the money and the coins.</li>
+  <li><b>Partner calls.</b> Speak to at least two infrastructure providers before writing trading code. Their answers decide what you have to build.</li>
+  <li><b>Funding applications.</b> Alliance lists January 27 and Y Combinator lists February 22, 2027 as their next deadlines.</li>
+</ol></section>
+
+<section id="tech"><h2>Technology</h2>
+<p>The prototype can now show real prices for 16 assets, refreshed each minute. Orders, balances, order books and customers are still simulated. There is no backend, and nothing here is ready to hold money.</p>
+<h3>From prototype to production</h3>
+<table><thead><tr><th>Part</th><th>Today</th><th>Needed for launch</th></tr></thead><tbody>
+<tr><td>Market data</td><td>Free CoinGecko access, called from the browser</td><td>Paid plan, called from your server, with the key kept private and CoinGecko credited on screen</td></tr>
+<tr><td>Order book</td><td>Sample data</td><td>Live quotes from the trading partner, with written permission to display them</td></tr>
+<tr><td>Orders</td><td>Filled inside the browser</td><td>Order service that sends each order once, records every state and checks it against the partner</td></tr>
+<tr><td>Balances</td><td>Saved in the browser</td><td>Double-entry ledger where entries are never edited, matched to partner records every day</td></tr>
+<tr><td>Accounts</td><td>Demo forms</td><td>Real sign-in with two-step verification, session limits and device alerts</td></tr>
+<tr><td>Identity checks</td><td>Sample cases</td><td>Identity, sanctions and transaction monitoring through a specialist or the partner</td></tr>
+<tr><td>Custody</td><td>None</td><td>Held by a licensed custodian. Do not store customer keys yourself</td></tr>
+<tr><td>Admin</td><td>Role and audit log screens</td><td>Permissions enforced on the server, two-person approval for sensitive actions</td></tr>
+</tbody></table>
+<h3>Build order</h3>
+<ol><li>Server, database, sign-in and paid price data, with practice trading only.</li><li>Ledger and order service, connected to a partner's test environment.</li><li>Identity checks, monitoring, admin permissions and incident procedures.</li><li>Independent security test. Fix the findings and test again.</li><li>Small launch with real money, only in approved states and with low limits.</li></ol>
+<h3>One gap to settle early</h3>
+<p>Partners may not support every order type in the prototype. Alpaca's crypto documentation lists market, limit and stop-limit orders. Trailing stops and linked exits would have to run on your own servers, which adds risk if your service goes down.</p></section>
+
+<section id="law"><h2>Licensing in the United States</h2>
+<p>There is no single federal license that covers a retail crypto brokerage today. The CLARITY Act would have moved much of this to federal regulators, but the Senate vote to take it up failed on September 15, 2026. Law firm Orrick now considers passage in this Congress unlikely, so plan around state rules.</p>
+<table><thead><tr><th>Requirement</th><th>What it means</th><th>What to do</th></tr></thead><tbody>
+<tr><td>FinCEN registration</td><td>Money services businesses register within 180 days of being established and renew every two years. Operating unregistered can bring civil and criminal penalties.</td><td>Confirm with counsel whether your model makes you a money transmitter.</td></tr>
+<tr><td>Anti-money-laundering program</td><td>Written policies, a responsible officer, training and independent review.</td><td>Name a compliance lead before any customer testing with money.</td></tr>
+<tr><td>State licenses</td><td>Money transmitter and virtual currency rules vary by state.</td><td>Ask for a state map with cost, bond and order of filing.</td></tr>
+<tr><td>California</td><td>The Digital Financial Assets Law took effect on July 1, 2026. A business entering now needs the license before it starts, unless an exemption applies.</td><td>Leave out of the first launch unless the partner route covers it.</td></tr>
+<tr><td>New York</td><td>A BitLicense or trust charter is needed, plus a money transmission license in many cases. The bond or account is generally at least $500,000.</td><td>Leave out of the first launch.</td></tr>
+</tbody></table>
+<h3>Two routes</h3>
+<table><thead><tr><th>Route</th><th>For</th><th>Against</th></tr></thead><tbody>
+<tr><td>Licensed partner (recommended)</td><td>The partner provides trading, custody and much of the compliance work. Less to build and fund at the start.</td><td>You depend on their terms, fees and coin list. You may still need your own registrations.</td></tr>
+<tr><td>Own licenses</td><td>Full control of product, pricing and customers.</td><td>Many applications, bonds and capital requirements before the first customer.</td></tr>
+</tbody></table>
+<h3>Questions for counsel</h3>
+<ul><li>If a partner holds all funds and coins, do we need FinCEN registration or any state license?</li><li>Which states can we open first under that model, and which should we block?</li><li>Does charging a subscription instead of a trading fee change the answer?</li><li>Do any of our 16 listed assets raise securities questions?</li><li>What can we say in public before we are approved?</li></ul></section>
+
+<section id="brand"><h2>Brand protection</h2>
+<p class="lead">My recommendation is to choose a new name. GROK is crowded, and the best-known user of it is in active trademark disputes.</p>
+<ul style="margin-top:18px">
+<li>The US trademark office refused xAI's own GROK filings. In June 2025 it cited 28 earlier filings as conflicts, including several for GROK and GROQ.</li>
+<li>Trademarkia lists a registered GROK mark belonging to Bizly, an events software company.</li>
+<li>xAI's application for XAI GROK was still suspended in August 2026.</li>
+<li>xAI is opposing other companies' marks that contain XAI, including a filing in September 2026.</li></ul>
+<p style="margin-top:16px">The working name is now GRØK8.0. Changing O to Ø and adding "8.0" is unlikely to help much, because similar marks are judged on sound, look, meaning and how related the services are. Finance is a different field from chatbots, which may help your case, but it does not remove the risk of a dispute or of customers assuming a link with xAI.</p>
+<h3>What I could not confirm</h3>
+<p>I did not complete a full search of the federal register, state registers, company names or unregistered use. I also did not find a clear answer on GROK marks for financial services specifically. A trademark lawyer should run that search.</p>
+<h3>Next steps</h3>
+<ol><li>Pause spending on logo work, domains and advertising under GRØK8.0.</li><li>Prepare three to five new names that do not use Grok, Groq or xAI.</li><li>Have a lawyer search them in software and financial services, usually classes 9, 36 and 42.</li><li>File an intent-to-use application for the winner, then secure domains and social accounts.</li></ol></section>
+
+<section id="partners"><h2>Technology partners</h2>
+<p>None of these companies has been contacted, and listing them here does not mean they would accept an early-stage company.</p>
+<table><thead><tr><th>Company</th><th>What it could provide</th><th>Check first</th></tr></thead><tbody>
+<tr><td><a href="https://zerohash.com/products/crypto-trading-infrastructure">zerohash</a></td><td>Trading, liquidity, custody and compliance through one connection. It says it can operate in 51 US jurisdictions and appears on New York's licensed list.</td><td>Minimum volume, setup fees, and whether they accept startups</td></tr>
+<tr><td><a href="https://www.paxos.com/crypto-brokerage/overview">Paxos</a></td><td>White-label crypto brokerage aimed at established platforms</td><td>Minimum size and state coverage</td></tr>
+<tr><td><a href="https://docs.alpaca.markets/docs/crypto-trading-1">Alpaca</a></td><td>Broker connection with more than 20 coins and public documentation</td><td>State coverage, order types, and a $200,000 limit per order</td></tr>
+<tr><td><a href="https://www.coingecko.com/en/api/pricing">CoinGecko</a></td><td>Prices and charts. Paid plans allow commercial display with credit</td><td>Whether the plan covers your use as a brokerage</td></tr>
+</tbody></table>
+<p style="margin-top:18px">Coinbase's public price feed is not suitable for this. Its terms do not allow the data to be shown to outside users without written consent.</p>
+<h3>Questions for every partner</h3>
+<ul><li>Who is the customer's legal counterparty, and whose licenses cover each state?</li><li>Who carries out identity checks, monitoring and tax reporting?</li><li>What are the setup fees, monthly minimums and price per trade?</li><li>What happens to customer assets if either company fails?</li></ul></section>
+
+<section id="funding"><h2>Funding</h2>
+<table><thead><tr><th>Source</th><th>What is on offer</th><th>Timing</th></tr></thead><tbody>
+<tr><td><a href="https://alliance.xyz/">Alliance</a></td><td>Accelerator with $150,000 in funding and a crypto background</td><td>Apply by January 27</td></tr>
+<tr><td><a href="https://www.ycombinator.com/apply">Y Combinator</a></td><td>General accelerator, in person in San Francisco from March to June</td><td>February 22, 2027, 8pm Pacific</td></tr>
+<tr><td><a href="https://a16zcrypto.com/accelerator/">a16z CSX</a></td><td>Crypto accelerator that includes legal and regulatory guidance</td><td>Dates not confirmed</td></tr>
+<tr><td>Individual investors</td><td>People with brokerage, payments or compliance experience, who can also make introductions</td><td>Any time, after counsel sets the terms</td></tr>
+</tbody></table>
+<h3>Before asking for investment</h3>
+<p>Selling shares, SAFEs or tokens is regulated. Under Rule 506(b) you cannot advertise the offering. Under Rule 506(c) you can, but every buyer must be a verified accredited investor. Regulation Crowdfunding allows up to $5 million through a registered platform. Do not post the deck publicly as an offer until counsel has chosen a route.</p>
+<h3>What would make the case stronger</h3>
+<ul><li>A cleared name and a formed company.</li><li>Written interest from one infrastructure partner.</li><li>A scoped legal quote, so the request has a real number behind it.</li><li>Feedback from 15 to 20 active traders on the prototype and on subscription pricing.</li><li>An adviser or co-founder with US compliance experience. This is the biggest gap in a solo team.</li></ul></section>
+
+<section id="sources" style="border:0"><h2>Sources</h2><p class="mut" style="margin-bottom:14px">Checked in December 2026. Rules, prices and deadlines change, so confirm each one before relying on it.</p>
+<ul class="sources">
+<li><a href="https://www.fincen.gov/resources/money-services-business-msb-registration/">FinCEN, money services business registration</a></li>
+<li><a href="https://www.dfs.ny.gov/virtual_currency_businesses">New York DFS, virtual currency licensing</a></li>
+<li><a href="https://dfpi.ca.gov/regulated-industries/digital-financial-assets/digital-financial-assets-law-frequently-asked-questions/">California DFPI, licensing questions</a></li>
+<li><a href="https://www.mofo.com/resources/insights/260729-california-digital-assets-and-fintech-update">Morrison Foerster, California update</a></li>
+<li><a href="https://www.orrick.com/en/Insights/2026/10/The-CLARITY-Act-Stalls-in-the-Senate-Whats-Next-for-Digital-Asset-Regulation">Orrick, CLARITY Act status</a></li>
+<li><a href="https://www.gerbenlaw.com/blog/uspto-hits-elon-musks-grok-trademark-with-another-wave-of-refusals/">Gerben IP, GROK refusals</a></li>
+<li><a href="https://www.trademarkia.com/news/ai/elon-musk-trademark-dispute-grok-xai">Trademarkia, GROK dispute</a></li>
+<li><a href="https://www.trademarkia.com/xai-grok-98924971">Trademarkia, XAI GROK application status</a></li>
+<li><a href="https://www.mandourlaw.com/musk-xai-unixai-ai-trademark-dispute/">Mandour, xAI oppositions</a></li>
+<li><a href="https://www.uspto.gov/trademarks/search/likelihood-confusion">USPTO, likelihood of confusion</a></li>
+<li><a href="https://support.coingecko.com/articles/1043089972-what-are-the-differences-between-commercial-and-custom-licenses">CoinGecko, data licenses</a></li>
+<li><a href="https://www.coinbase.com/legal/market_data">Coinbase, market data terms</a></li>
+<li><a href="https://www.sec.gov/resources-small-businesses/exempt-offerings">SEC, exempt offerings</a></li>
+</ul></section>
+</main>
+</body>
+</html>

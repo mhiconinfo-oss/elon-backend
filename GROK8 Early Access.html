@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GRØK8.0 | Early access list</title>
+<meta name="description" content="GRØK8.0 is a crypto brokerage interface built around a monthly subscription instead of a fee on every trade. Join the early list and answer one question about price.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121415">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/base.css?v=25">
+<link rel="stylesheet" href="styles/themes.css?v=4">
+<style>
+/* Early access landing. Reuses the app's tokens (Vault look) and base.css, adds page-only pieces. */
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#app{padding-bottom:0}
+.toasts{bottom:18px}
+#prototype,#list,#questions{scroll-margin-top:76px}
+
+.wl-eyebrow{display:inline-flex;align-items:center;gap:9px;margin-bottom:20px;font-size:12.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.wl-eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--brand);flex:none}
+
+/* Hero: statement left, the working terminal opening off the right edge */
+.wl-hero{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);min-height:min(730px,82vh);border-bottom:1px solid var(--line);overflow:hidden}
+.wl-hero .copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,6vw,92px) clamp(24px,3vw,48px) clamp(40px,6vw,92px) var(--pad);min-width:0}
+.wl-hero h1{font-size:clamp(40px,4.7vw,88px);line-height:.95;letter-spacing:-.038em}
+.wl-hero h1 span{display:block}
+.wl-hero .lede{font-size:clamp(17px,1.35vw,20px);line-height:1.5;color:var(--muted);max-width:45ch;margin:26px 0 30px}
+.wl-hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.wl-hero .fine{margin-top:18px;font-size:14px;color:var(--faint)}
+.wl-hero figure{margin:0;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:clamp(24px,3vw,48px) 0 clamp(24px,3vw,48px) clamp(8px,1.6vw,28px)}
+.wl-shot{width:118%;max-width:none;border:1px solid var(--line-strong);border-right:0;background:var(--bg);box-shadow:0 36px 90px -40px rgba(0,0,0,.9)}
+.wl-shot img{display:block;width:100%;height:auto}
+.wl-hero figcaption{margin-top:14px;font-size:13px;color:var(--faint);max-width:46ch;padding-right:var(--pad)}
+
+/* Sections */
+.wl-sec{padding:clamp(46px,7vw,96px) var(--pad);border-bottom:1px solid var(--line)}
+.wl-sec:last-of-type{border-bottom:0}
+.wl-sectop{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px 48px;margin-bottom:38px}
+.wl-sectop h2.disp{font-size:clamp(30px,3.8vw,56px);max-width:19ch}
+.wl-sectop .intro{color:var(--muted);font-size:17px;line-height:1.5;max-width:50ch;margin-bottom:3px}
+
+/* What is real / what is not */
+.wl-cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,76px)}
+.wl-col h3{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:19px;font-weight:600;margin-bottom:10px}
+.wl-ledger{list-style:none;margin:0;padding:0}
+.wl-ledger li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:18px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
+.wl-ledger li:last-child{border-bottom:1px solid var(--line)}
+.wl-ledger b{font-weight:600}
+.wl-ledger span{color:var(--muted)}
+.wl-more{display:flex;align-items:center;flex-wrap:wrap;gap:14px 16px;margin-top:36px}
+
+/* The form */
+.wl-formcols{gap:clamp(30px,4vw,60px)}
+.wl-form{display:grid;gap:26px}
+.wl-fs{border:0;margin:0;padding:0;min-width:0}
+.wl-fs legend{display:block;font-family:var(--display);font-size:clamp(22px,2.1vw,30px);font-weight:500;letter-spacing:-.025em;line-height:1.16;color:var(--text);padding:0;margin-bottom:8px}
+.wl-help{font-size:14.5px;color:var(--muted);margin-bottom:12px;max-width:54ch}
+.wl-opts{display:grid;border-top:1px solid var(--line)}
+.wl-opt{display:flex;align-items:center;gap:13px;min-height:52px;padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;font-size:16px;line-height:1.3}
+.wl-opt:hover{background:var(--raised)}
+.wl-opt input{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0;flex:none;border:1.5px solid var(--line-strong);border-radius:50%;display:grid;place-content:center;background:none;cursor:pointer}
+.wl-opt input::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--brand);transform:scale(0);transition:transform .12s}
+.wl-opt input:checked{border-color:var(--brand)}
+.wl-opt input:checked::before{transform:scale(1)}
+.wl-opt input:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.wl-opt:has(input:checked){background:var(--raised)}
+.wl-opt:has(input:checked) .wl-lab{font-weight:600}
+.wl-alt{margin-left:auto;padding-left:10px;font-size:13px;color:var(--faint);white-space:nowrap}
+.wl-opt-tag{font-style:normal;font-weight:400;color:var(--faint);font-size:12.5px;margin-left:6px}
+.wl-check{display:flex;align-items:flex-start;gap:12px;padding-top:16px;border-top:1px solid var(--line);cursor:pointer}
+.wl-check b{font-weight:600;font-size:15.5px}
+.wl-check small{display:block;margin-top:3px;font-size:13.5px;color:var(--muted)}
+.wl-submit{display:grid;gap:10px}
+
+/* Saved answer */
+.wl-done{display:grid;gap:15px}
+.wl-done:focus{outline:none}
+.wl-done .kv{padding:2px 0}
+.wl-msg{margin:0;padding:13px 15px;background:var(--raised);border:1px solid var(--line);border-radius:var(--radius);font:14px/1.55 var(--body);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text)}
+.wl-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wl-remove{justify-self:start;min-height:36px;padding:4px 0;font-size:13.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong)}
+.wl-remove:hover{color:var(--down);text-decoration-color:currentColor}
+
+/* Side panels */
+.wl-panel .ph h3{font-size:17px;font-weight:600;line-height:1.3}
+.wl-panel .pb p{color:var(--muted);font-size:15px;line-height:1.55;max-width:44ch}
+.wl-panel .pb p.wl-sign{margin-top:14px;color:var(--text)}
+.wl-sign .muted{color:var(--faint)}
+
+/* Questions */
+.wl-faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,76px)}
+.wl-faq>div{padding:20px 0 6px;border-top:1px solid var(--line)}
+.wl-faq h3{font-size:18px;font-weight:600;margin-bottom:6px}
+.wl-faq p{color:var(--muted);font-size:15.5px;line-height:1.55;max-width:52ch;padding-bottom:16px}
+
+@media(max-width:1020px){
+  .wl-hero{display:block;min-height:0}
+  .wl-hero .copy{padding:clamp(34px,6vw,56px) var(--pad) 30px}
+  .wl-hero h1{font-size:clamp(40px,8.8vw,72px)}
+  .wl-hero figure{padding:0 var(--pad) 26px}
+  .wl-shot{width:100%;border-right:1px solid var(--line-strong);box-shadow:0 24px 60px -34px rgba(0,0,0,.9)}
+  .wl-hero figcaption{padding-right:0}
+}
+@media(max-width:760px){
+  .wl-cols2,.wl-faq{grid-template-columns:minmax(0,1fr)}
+  .wl-faq>div{padding:16px 0 4px}
+  .wl-sectop{margin-bottom:28px}
+}
+@media(max-width:560px){
+  .wl-ledger li{grid-template-columns:104px minmax(0,1fr);gap:12px}
+  .wl-actions{grid-template-columns:minmax(0,1fr)}
+  .wl-alt{display:none}
+  .wl-hero h1{font-size:clamp(36px,10.4vw,52px)}
+  .wl-hero .cta .btn{flex:1 1 auto}
+}
+</style>
+</head>
+<body>
+<div id="app" data-style="vault">
+<a class="skip" href="#top">Skip to content</a>
+
+<div class="strip"><span><b>Prototype.</b> No live trading.<span class="long"> Your answer stays in this browser until you email it.</span></span><span class="src"><a class="cg" href="GROK8%20Prototype.html#/">Open the demo</a></span></div>
+
+<header class="head">
+  <a class="logo" href="#top" aria-label="GRØK8.0, back to top"><svg viewBox="0 0 46 32" aria-hidden="true"><path fill="#E0212D" d="M14 0H46L39 8H17.500L10.500 16l7 8h12.500l3-4H20l5-7h19L34 32H14L0 16z"/></svg><span>GRØK<em>8.0</em></span></a>
+  <nav class="nav" aria-label="Main"><a href="#prototype">The prototype</a><a href="#list">Join the list</a><a href="#questions">Questions</a></nav>
+  <div class="right"><a class="btn pri s" href="#list">Join the early list</a></div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="wl-hero" aria-labelledby="wl-title">
+    <div class="copy">
+      <p class="wl-eyebrow"><i></i>Early access list</p>
+      <h1 id="wl-title"><span>Pay for the tools.</span><span>Not for every trade.</span></h1>
+      <p class="lede">GRØK8.0 is a crypto brokerage interface built around a flat monthly subscription instead of a fee on every trade. The prototype works today. Before the backend gets built, the open question is what that subscription should cost.</p>
+      <div class="cta"><a class="btn pri lg" href="#list">Join the early list</a><a class="btn lg" href="GROK8%20Prototype.html#/trade/BTC">Try the terminal</a></div>
+      <p class="fine">Two questions, about 30 seconds. This is the first list, so nobody is on it yet.</p>
+    </div>
+    <figure>
+      <div class="wl-shot"><img src="assets/prototype-terminal.png" width="1265" height="852" decoding="async" alt="Screenshot of the GRØK8.0 prototype terminal: a BTC/USD candlestick chart, the order book and a buy ticket."></div>
+      <figcaption>The working prototype: BTC/USD terminal, order book and order ticket. Orders and balances are simulated.</figcaption>
+    </figure>
+  </section>
+
+  <!-- What is real and what is not -->
+  <section class="wl-sec" id="prototype" aria-labelledby="wl-h2a">
+    <div class="wl-sectop">
+      <div><p class="wl-eyebrow"><i></i>The prototype</p><h2 class="disp" id="wl-h2a">What is real, and what is not.</h2></div>
+      <p class="intro">Further along than a mockup, far from a brokerage. This is the line between the two.</p>
+    </div>
+    <div class="wl-cols2">
+      <div class="wl-col">
+        <h3>Built and working <span class="tag up">In the prototype</span></h3>
+        <ul class="wl-ledger">
+          <li><b>Real prices</b><span>16 crypto assets with real prices from CoinGecko, refreshed each minute.</span></li>
+          <li><b>The ticket</b><span>Market, limit, stop and trailing orders. Price, quantity and fee are shown before you confirm.</span></li>
+          <li><b>Alerts</b><span>Price alerts on any listed asset, and a watchlist saved in this browser.</span></li>
+          <li><b>Receipts</b><span>Deposit receipts that can be checked against a public block explorer.</span></li>
+          <li><b>Statements</b><span>A monthly statement with realised profit and CSV or PDF download.</span></li>
+        </ul>
+      </div>
+      <div class="wl-col">
+        <h3>Not built <span class="tag">Not yet</span></h3>
+        <ul class="wl-ledger">
+          <li><b>Orders</b><span>Filled inside your browser. No order reaches a real market.</span></li>
+          <li><b>Balances</b><span>Practice money saved in this browser. No ledger and no real accounts.</span></li>
+          <li><b>Sign-ups</b><span>Demo forms only. No real identity checks.</span></li>
+          <li><b>Custody</b><span>None. No real funds are accepted or moved.</span></li>
+          <li><b>Launch</b><span>No partner signed, no state approved, no date.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wl-more"><a class="btn lg" href="GROK8%20Prototype.html#/trade/BTC">Open the terminal</a><span class="muted sm">No sign-up. Runs in your browser with practice money.</span></div>
+  </section>
+
+  <!-- The ask -->
+  <section class="wl-sec" id="list" aria-labelledby="wl-h2b">
+    <div class="wl-sectop">
+      <div><p class="wl-eyebrow"><i></i>Two questions</p><h2 class="disp" id="wl-h2b">Join the early list</h2></div>
+      <p class="intro">One question about price and your email address. Nothing is sent until you confirm it in your own email app.</p>
+    </div>
+    <div class="cols c-main wl-formcols">
+      <div class="stack">
+        <section class="panel" id="wl-panel" aria-label="Early access form">
+          <div class="pb">
+
+            <form class="wl-form" id="wl-form" novalidate>
+              <fieldset class="wl-fs">
+                <legend>If GRØK8.0 opened as a subscription, what would you pay each month?</legend>
+                <p class="wl-help" id="wl-price-help">Pick the closest. A fee on every trade is the other model on the table.</p>
+                <div class="wl-opts" aria-describedby="wl-price-help">
+                  <label class="wl-opt"><input type="radio" name="price" value="Only if it's free"><span class="wl-lab">Only if it's free</span></label>
+                  <label class="wl-opt"><input type="radio" name="price" value="Up to $5"><span class="wl-lab">Up to $5</span></label>
+                  <label class="wl-opt"><input type="radio" name="price" value="$5 to $10"><span class="wl-lab">$5 to $10</span></label>
+                  <label class="wl-opt"><input type="radio" name="price" value="$10 to $20"><span class="wl-lab">$10 to $20</span></label>
+                  <label class="wl-opt"><input type="radio" name="price" value="More than $20"><span class="wl-lab">More than $20</span></label>
+                  <label class="wl-opt"><input type="radio" name="price" value="A fee on every trade instead"><span class="wl-lab">A fee on every trade instead</span><span class="wl-alt">The other model</span></label>
+                </div>
+                <p class="err" id="wl-price-err" role="alert" hidden></p>
+              </fieldset>
+
+              <label class="fld"><span>Email address</span>
+                <div class="in"><input id="wl-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.com" aria-describedby="wl-email-err"></div>
+                <div class="err" id="wl-email-err" role="alert" hidden></div>
+              </label>
+
+              <label class="fld"><span>What would it need before you would pay for it?<em class="wl-opt-tag">Optional</em></span>
+                <div class="in"><input id="wl-need" name="need" type="text" maxlength="140" autocomplete="off" placeholder="One thing is enough"></div>
+              </label>
+
+              <label class="wl-check"><input type="checkbox" id="wl-call"><span><b>I'd be up for a 20-minute call about the prototype.</b><small>I'll reply with two time slots. Nothing is booked until you say yes.</small></span></label>
+
+              <div class="wl-submit">
+                <button class="btn pri lg block" type="submit">Join the early list</button>
+                <p class="sm muted">This page has no server. After you join, you send the answer from your own email app.</p>
+              </div>
+            </form>
+
+            <div class="wl-done" id="wl-done" hidden tabindex="-1">
+              <p role="status"><b>Saved in this browser.</b> <span class="muted">It has not reached Zack yet — this page has no server. Send it from your own email app; the message is written out below.</span></p>
+              <dl class="kv">
+                <div><dt>To</dt><dd>zackwillis080@gmail.com</dd></div>
+                <div><dt>Subject</dt><dd>Early access list — GRØK8.0 prototype</dd></div>
+                <div><dt>From</dt><dd id="wl-kv-email"></dd></div>
+                <div><dt>Monthly price</dt><dd id="wl-kv-price"></dd></div>
+                <div><dt>20-minute call</dt><dd id="wl-kv-call"></dd></div>
+              </dl>
+              <div><p class="fl">Message</p><pre class="wl-msg" id="wl-body"></pre></div>
+              <a class="btn pri lg block" id="wl-mailto" href="#">Open in email app</a>
+              <p class="sm muted">If the button does nothing, copy the message and send it to the address above.</p>
+              <div class="wl-actions"><button type="button" class="btn" id="wl-copy">Copy answer</button><button type="button" class="btn" id="wl-edit">Edit answer</button></div>
+              <button type="button" class="wl-remove" id="wl-remove">Remove my answer from this device</button>
+            </div>
+
+          </div>
+        </section>
+      </div>
+
+      <div class="stack wl-panel">
+        <section class="panel"><div class="ph"><h3>Why I'm asking</h3></div><div class="pb">
+          <p>GRØK8.0 is a one-person project. The terminal is built; the backend and a licensed partner are not. Before building either, I want to know what traders would pay for this and what would stop them. Your answer goes into that decision, the accelerator applications and the first partner conversations.</p>
+          <p class="wl-sign"><b>Zack Willis</b> <span class="muted">Founder</span></p>
+        </div></section>
+        <section class="panel"><div class="ph"><h3>What you get</h3></div><div class="pb">
+          <p>One email when there is something real to try. No newsletter, no launch dates, and nothing shared with anyone.</p>
+        </div></section>
+        <section class="panel"><div class="ph"><h3>Why the price comes first</h3></div><div class="pb">
+          <p>Whether GRØK8.0 charges a monthly subscription or a fee on every trade changes the licensing question for counsel. So the answer from traders comes before any of it is final.</p>
+        </div></section>
+      </div>
+    </div>
+  </section>
+
+  <!-- Straight answers -->
+  <section class="wl-sec" id="questions" aria-labelledby="wl-h2c">
+    <div class="wl-sectop">
+      <div><p class="wl-eyebrow"><i></i>Questions</p><h2 class="disp" id="wl-h2c">Straight answers.</h2></div>
+    </div>
+    <div class="wl-faq">
+      <div><h3>Is any real money involved?</h3><p>No. No real funds are accepted or moved. Orders fill inside your browser against practice balances.</p></div>
+      <div><h3>When will real trading open?</h3><p>No date is promised. Real trading needs a licensed US partner and approvals that have not been applied for yet. The list only hears when there is something real to try.</p></div>
+      <div><h3>Where will it be available?</h3><p>Only where local rules and a licensed partner allow. No state is approved yet, so the prototype works everywhere and trades nowhere for real.</p></div>
+      <div><h3>Who sees my answer?</h3><p>Only Zack, the founder, and only if you send it by email. This page keeps your answer in this browser and nowhere else.</p></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div>
+    <a class="logo" href="#top" aria-label="GRØK8.0, back to top"><svg viewBox="0 0 46 32" aria-hidden="true"><path fill="#E0212D" d="M14 0H46L39 8H17.500L10.500 16l7 8h12.500l3-4H20l5-7h19L34 32H14L0 16z"/></svg><span>GRØK<em>8.0</em></span></a>
+    <p>Prototype for demonstration. No real funds are accepted or moved, and GRØK8.0 is not offering brokerage, custody or payment services. GRØK8.0 is a working name that has not been cleared. This page stores your answer in this browser only.</p>
+  </div>
+  <nav aria-label="Footer">
+    <a href="GROK8%20Prototype.html#/trade/BTC">Try the terminal</a><a href="#list">Join the list</a>
+    <a href="GROK8%20Prototype.html#/contact">Contact</a><a href="GROK8%20Prototype.html#/legal/terms">Terms</a>
+    <a href="GROK8%20Prototype.html#/legal/privacy">Privacy</a><a href="GROK8%20Prototype.html#/legal/risk">Risk disclosure</a>
+  </nav>
+</footer>
+
+<div class="toasts" id="wl-toasts" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+(function () {
+  var KEY = 'grok8.waitlist.v1', EMAIL = 'zackwillis080@gmail.com';
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('wl-form'), done = $('wl-done'), priceErr = $('wl-price-err'), emailErr = $('wl-email-err');
+  var emailIn = $('wl-email'), needIn = $('wl-need'), callIn = $('wl-call'), panel = $('wl-panel');
+  var radios = form.querySelectorAll('input[name=price]');
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { saved = null; }
+  if (!saved || !saved.email || !saved.price) saved = null;
+
+  function toast(msg) {
+    var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+    $('wl-toasts').appendChild(t); setTimeout(function () { t.remove(); }, 3600);
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); return ok;
+  }
+  function copyText(text) {
+    if (navigator.clipboard) return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function bring(el) {
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - 84;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
+  }
+
+  /* The answer is put together on the device. Nothing leaves the browser until the email app opens. */
+  function build(s) {
+    var subject = 'Early access list \u2014 GR\u00d8K8.0 prototype';
+    var body = ['Early access list', '',
+      'Email: ' + s.email,
+      'What I would pay each month: ' + s.price,
+      'What it would need first: ' + (s.need || 'Not answered'),
+      '20-minute call: ' + (s.call ? 'Yes, happy to' : 'Not this time')].join('\n');
+    return { body: body, href: 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body) };
+  }
+
+  function clearErrors() {
+    priceErr.hidden = true; priceErr.textContent = '';
+    emailErr.hidden = true; emailErr.textContent = '';
+    emailIn.closest('.in').classList.remove('bad'); emailIn.removeAttribute('aria-invalid');
+  }
+
+  function showDone(s, move) {
+    var m = build(s);
+    $('wl-kv-email').textContent = s.email;
+    $('wl-kv-price').textContent = s.price;
+    $('wl-kv-call').textContent = s.call ? 'Yes, happy to' : 'Not this time';
+    $('wl-body').textContent = m.body;
+    $('wl-mailto').href = m.href;
+    form.hidden = true; done.hidden = false;
+    if (move) { bring(panel); done.focus({ preventScroll: true }); }
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var picked = form.querySelector('input[name=price]:checked'), email = emailIn.value.trim(), ok = true;
+    priceErr.hidden = true; emailErr.hidden = true;
+    if (!picked) { priceErr.textContent = 'Choose the closest price to continue.'; priceErr.hidden = false; ok = false; }
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+      emailErr.textContent = 'Enter an email address, such as name@example.com.'; emailErr.hidden = false;
+      emailIn.closest('.in').classList.add('bad'); emailIn.setAttribute('aria-invalid', 'true'); ok = false;
+    }
+    if (!ok) { (picked ? emailIn : radios[0]).focus(); return; }
+    saved = { email: email, price: picked.value, need: needIn.value.trim(), call: callIn.checked, t: Date.now() };
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    showDone(saved, true);
+  });
+
+  form.addEventListener('change', function (e) { if (e.target.name === 'price') priceErr.hidden = true; });
+  emailIn.addEventListener('input', function () {
+    if (!emailErr.hidden) { emailErr.hidden = true; emailErr.textContent = ''; }
+    emailIn.closest('.in').classList.remove('bad'); emailIn.removeAttribute('aria-invalid');
+  });
+
+  $('wl-edit').addEventListener('click', function () {
+    if (!saved) return;
+    for (var i = 0; i < radios.length; i++) radios[i].checked = radios[i].value === saved.price;
+    emailIn.value = saved.email; needIn.value = saved.need || ''; callIn.checked = !!saved.call;
+    clearErrors(); done.hidden = true; form.hidden = false;
+    bring(panel);
+    var sel = form.querySelector('input[name=price]:checked');
+    (sel || emailIn).focus({ preventScroll: true });
+  });
+
+  $('wl-remove').addEventListener('click', function () {
+    saved = null; try { localStorage.removeItem(KEY); } catch (e) {}
+    form.reset(); clearErrors(); done.hidden = true; form.hidden = false;
+    toast('Answer removed from this browser.');
+    bring(panel); emailIn.focus({ preventScroll: true });
+  });
+
+  $('wl-copy').addEventListener('click', function () {
+    var b = this;
+    copyText($('wl-body').textContent).then(function (ok) {
+      toast(ok ? 'Answer copied.' : 'Copying was blocked. Select the text and copy it instead.');
+      if (ok) { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy answer'; }, 2200); }
+    });
+  });
+
+  if (saved) showDone(saved, false);
+})();
+</script>
+</body>
+</html>
