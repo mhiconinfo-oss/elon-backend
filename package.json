@@ -1,20 +1,19 @@
 {
-  "name": "grok8-live-broker",
+  "name": "elon-backend",
   "version": "1.0.0",
-  "description": "GRØK8.0 Live Broker - Real trading platform for crypto and stocks",
-  "main": "server/live_broker.js",
+  "description": "Event registration API",
+  "main": "server.js",
   "scripts": {
-    "start": "node server/live_broker.js",
-    "dev": "NODE_ENV=development node server/live_broker.js",
-    "test": "node test_live_broker.js",
-    "build": "echo 'No build step required'"
+    "start": "node server.js"
   },
   "engines": {
     "node": ">=18.0.0"
   },
-  "keywords": ["trading", "broker", "crypto", "stocks", "live"],
-  "author": "GRØK8.0",
   "license": "MIT",
-  "dependencies": {},
-  "devDependencies": {}
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pg": "^8.16.3"
+  }
 }
